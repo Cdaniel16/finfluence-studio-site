@@ -64,20 +64,20 @@
     fm.innerHTML = F.filter(function (f) { return k === "all" || f[0] === k }).slice(0, 9).map(function (f) { return '<div class="fmt"><b>' + esc(f[1]) + "</b><span>" + esc(f[2]) + "</span></div>" }).join("");
   });
 
-  /* packs: the free start comes first and is picked by default */
+  /* packs: same list as the Studio's sign-up page, with the free start first and picked */
   var P = [
-    ["3 videos", "Free", "No card needed", "Hook, script, edit and captions for 3 full videos", true],
-    ["10 videos", "$29", "$2.90 a video", "About 2 months at 1 video a week"],
-    ["30 videos", "$69", "$2.30 a video", "About 7 months at 1 video a week"],
-    ["75 videos", "$149", "$1.99 a video", "The lowest price per video"]
+    ["3 videos", "To start. No card needed.", "", "Free"],
+    ["10 videos", "For getting started", "$2.90 each", "$29"],
+    ["30 videos", "For posting every week", "$2.30 each", "$69"],
+    ["75 videos", "For serious creators", "$1.99 each", "$149"]
   ];
   var pk = $("#packs"), go = $("#packGo");
   if (pk) {
-    pk.innerHTML = P.map(function (p, i) { return '<button class="pack' + (p[4] ? " free" : "") + '" type="button" role="radio" data-i="' + i + '" aria-checked="' + (i === 0) + '">' + (p[4] ? '<i class="tag">Start here</i>' : "") + "<b>" + p[0] + "</b><strong>" + p[1] + "</strong><span>" + p[2] + "</span><em>" + p[3] + "</em></button>" }).join("");
+    pk.innerHTML = P.map(function (p, i) { return '<button class="prow' + (i === 0 ? " free" : "") + '" type="button" role="radio" data-i="' + i + '" aria-checked="' + (i === 0) + '"><i class="rad" aria-hidden="true"></i><span class="pn"><b>' + p[0] + "</b><small>" + p[1] + '</small></span><span class="pe">' + p[2] + '</span><span class="pp">' + p[3] + "</span></button>" }).join("");
     pk.addEventListener("click", function (e) {
-      var b = e.target.closest(".pack"); if (!b) return; var i = +b.dataset.i;
-      pk.querySelectorAll(".pack").forEach(function (x) { x.setAttribute("aria-checked", x === b ? "true" : "false") });
-      if (go) go.innerHTML = (i === 0 ? "Make my 3 free videos" : "Start free, then get " + P[i][0] + " for " + P[i][1]) + ' <span aria-hidden="true">\u2192</span>';
+      var b = e.target.closest(".prow"); if (!b) return; var i = +b.dataset.i;
+      pk.querySelectorAll(".prow").forEach(function (x) { x.setAttribute("aria-checked", x === b ? "true" : "false") });
+      if (go) go.innerHTML = (i === 0 ? "Make my 3 free videos" : "Start free, then get " + P[i][0] + " for " + P[i][3]) + ' <span aria-hidden="true">\u2192</span>';
     });
   }
 
