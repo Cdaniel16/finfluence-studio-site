@@ -622,3 +622,4 @@ h1,h2,h3{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-0
 @media (max-width:960px){.ex-say{font-size:52px}.seal2{margin:0 auto}}
 @media (max-width:560px){.ex-say{font-size:36px}.ex-fix{font-size:16px;padding:12px 18px}.ex-stage{min-height:220px}.promise2{grid-template-columns:1fr}.seal2{width:150px;height:150px;flex-basis:150px}.post p{font-size:15px}.s2-h{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.ai-big,.shim{animation:none}.ex-say span::after,.ex-fix{transition:none}}
+.q2v>*{min-width:0}
