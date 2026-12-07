@@ -8,19 +8,8 @@
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); fn() } }, { rootMargin: margin || "0px 0px -15% 0px" }); io.observe(el);
   };
 
-  /* hero before and after slider */
-  var ba = $("#ba");
-  if (ba) {
-    var rng = $(".ba-r", ba), vids = ba.querySelectorAll("video");
-    rng.addEventListener("input", function () { ba.style.setProperty("--x", rng.value + "%"); ba.classList.add("moved") });
-    var sync = function () { if (Math.abs(vids[0].currentTime - vids[1].currentTime) > .08) vids[1].currentTime = vids[0].currentTime };
-    vids[0].addEventListener("timeupdate", sync);
-    if (reduce) vids.forEach(function (v) { v.removeAttribute("autoplay"); v.pause() });
-    else if (!("ontouchstart" in window)) {
-      var t0 = null, nudge = function (ts) { if (ba.classList.contains("moved")) return; if (!t0) t0 = ts; var x = 50 + Math.sin((ts - t0) / 900) * 22; ba.style.setProperty("--x", x + "%"); rng.value = x; requestAnimationFrame(nudge) };
-      seen(ba, function () { requestAnimationFrame(nudge) }, "0px");
-    }
-  }
+  /* hero videos: pause when reduced motion is on */
+  if (reduce) document.querySelectorAll(".duo video").forEach(function (v) { v.removeAttribute("autoplay"); v.pause() });
 
   /* video player with the Studio's own explainer videos */
   var V = [
