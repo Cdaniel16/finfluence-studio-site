@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 </head>
 <body>
 
@@ -56,10 +56,14 @@
       <p class="trust">Made by REMIC, which has trained over 150,000 finance pros since 2010.</p>
     </div>
     <div class="hero-r">
-      <div class="hv">
-        <video id="hv" src="/videos/welcome.mp4" poster="/videos/welcome.jpg" preload="none" playsinline aria-label="Welcome to the Studio, a 1-minute video"></video>
-        <button class="play" id="hvPlay" type="button" aria-label="Play the 1-minute welcome video"><svg width="26" height="26" viewBox="0 0 24 24" fill="#0F172A" aria-hidden="true"><polygon points="8 5 20 12 8 19 8 5"/></svg></button>
+      <div class="ba" id="ba" style="--x:50%">
+        <video class="ba-v" src="/videos/ba-edit.mp4" poster="/videos/ba-edit.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+        <div class="ba-top"><video class="ba-v" src="/videos/ba-raw.mp4" poster="/videos/ba-raw.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
+        <span class="ba-l l1">What you film</span><span class="ba-l l2">What you post</span>
+        <span class="ba-h" aria-hidden="true"><i></i></span>
+        <input class="ba-r" type="range" min="0" max="100" value="50" aria-label="Drag to compare what you film with what you post">
       </div>
+      <p class="ba-cap">Drag to see what the Studio does to your video.</p>
     </div>
   </div>
 </section>
@@ -80,14 +84,19 @@
 
 <section>
   <div class="wrap sec">
-    <h2 class="caps-md center narrow">The four reasons agents don't post, and how the Studio fixes each one.</h2>
-    <div class="flips">
-      <button class="fc" type="button" aria-pressed="false"><span class="fc-f"><q>I never know what to say.</q><small>Tap to see the fix</small></span><span class="fc-b"><b>You get the questions.</b>Every week, the Studio shows you what your clients are asking and writes a script for each one.</span></button>
-      <button class="fc" type="button" aria-pressed="false"><span class="fc-f"><q>I freeze up on camera.</q><small>Tap to see the fix</small></span><span class="fc-b"><b>You just read.</b>Your script scrolls on your phone while you talk, like a teleprompter.</span></button>
-      <button class="fc" type="button" aria-pressed="false"><span class="fc-f"><q>Editing takes me hours.</q><small>Tap to see the fix</small></span><span class="fc-b"><b>You don't edit.</b>You film it, and the Studio cuts it, captions it and sends it back ready to post.</span></button>
-      <button class="fc" type="button" aria-pressed="false"><span class="fc-f"><q>I don't have time.</q><small>Tap to see the fix</small></span><span class="fc-b"><b>It's one short session.</b>Pick a question, read your script and press record. The Studio does the rest.</span></button>
+    <div class="qs-w">
+      <div class="qs-l">
+        <h2 class="caps-md">What agents tell us when they haven't started posting.</h2>
+        <p class="body">We've heard these from agents in our classes for years. Here's how the Studio answers each one.</p>
+        <a class="btn mt28" href="https://app.finfluencestudio.com/#join">Make my 3 free videos <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="quotes">
+        <blockquote class="qt"><p class="qt-q">“I never know what to say.”</p><p class="qt-a">We give you this week's real client questions, with a script for each one.</p></blockquote>
+        <blockquote class="qt"><p class="qt-q">“I freeze up on camera.”</p><p class="qt-a">Your script scrolls while you talk, so you just read it like you're at your desk.</p></blockquote>
+        <blockquote class="qt"><p class="qt-q">“Editing takes me hours.”</p><p class="qt-a">You film it, and we cut it, caption it and send it back ready to post.</p></blockquote>
+        <blockquote class="qt"><p class="qt-q">“I don't have time.”</p><p class="qt-a">Pick a question, read your script and press record. That's your whole job.</p></blockquote>
+      </div>
     </div>
-    <p class="center mt40"><a class="btn btn-lg" href="https://app.finfluencestudio.com/#join">Make my 3 free videos <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
@@ -223,6 +232,6 @@
 
 <a class="sticky-cta" href="https://app.finfluencestudio.com/#join">Make my 3 free videos <span aria-hidden="true">→</span></a>
 
-<script src="/site.js?v=7" defer></script>
+<script src="/site.js?v=8" defer></script>
 </body>
 </html>
