@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/site.css?v=12">
+<link rel="stylesheet" href="/site.css?v=13">
 </head>
 <body>
 
@@ -80,56 +80,24 @@
 </section>
 
 <section class="ex-sec">
-  <div class="wrap sec">
-    <h2 class="caps-md center narrow">What's stopping you from posting?</h2>
-    <div class="pick-w">
-      <div class="pick-l" role="tablist" aria-label="Pick what stops you" id="pickTabs">
-        <button class="pk" type="button" role="tab" aria-selected="true" data-i="0">I never know what to say</button>
-        <button class="pk" type="button" role="tab" aria-selected="false" data-i="1">I freeze up on camera</button>
-        <button class="pk" type="button" role="tab" aria-selected="false" data-i="2">Editing takes me hours</button>
-        <button class="pk" type="button" role="tab" aria-selected="false" data-i="3">I don't have time</button>
-      </div>
-      <div class="pick-r" role="tabpanel" id="pickPanel" aria-live="polite">
-        <div class="pv on" data-i="0">
-          <div class="pv-vis qlist"><span>Should I renew with my bank or switch lenders?</span><span>Do I qualify for the first-time buyer rebate?</span><span>Can my parents help with my down payment?</span></div>
-          <p class="pv-t">You get your clients' real questions, with a script for each one.</p>
-        </div>
-        <div class="pv" data-i="1">
-          <div class="pv-vis tele"><i class="tdot"></i><p>Did you know you can switch lenders when your mortgage renews?</p></div>
-          <p class="pv-t">Your script scrolls on your phone while you talk, so you just read it.</p>
-        </div>
-        <div class="pv" data-i="2">
-          <div class="pv-vis duo-mini"><figure><video src="/videos/ba-raw.mp4" muted loop playsinline preload="none"></video><figcaption>Your take</figcaption></figure><span class="mini-ar" aria-hidden="true"></span><figure class="g"><video src="/videos/ba-edit.mp4" muted loop playsinline preload="none"></video><figcaption>Edited for you</figcaption></figure></div>
-          <p class="pv-t">You film it, and the Studio cuts it, captions it and sends it back.</p>
-        </div>
-        <div class="pv" data-i="3">
-          <div class="pv-vis steps3"><span><b>1</b>Pick a question</span><span><b>2</b>Read and record</span><span><b>3</b>Post it</span></div>
-          <p class="pv-t">Three steps, and the Studio does everything in between.</p>
-        </div>
-      </div>
+  <div class="wrap sec center">
+    <h2 class="caps-md narrow">Here's what one video costs your week.</h2>
+    <div class="tog" role="group" aria-label="Compare weeks"><button type="button" aria-pressed="true" data-w="old">Doing it yourself</button><button type="button" aria-pressed="false" data-w="new">With the Studio</button></div>
+    <div class="week old" id="week">
+      <div class="day"><small>Mon</small><span class="blk">Figure out what to post</span></div>
+      <div class="day"><small>Tue</small><span class="blk">Write the script</span><span class="blk">Rewrite the script</span></div>
+      <div class="day"><small>Wed</small><span class="blk" data-new="Pick a question, read and record">Set up and film</span><span class="blk">Redo bad takes</span></div>
+      <div class="day"><small>Thu</small><span class="blk">Edit and add captions</span></div>
+      <div class="day"><small>Fri</small><span class="blk">Post to every app</span></div>
     </div>
+    <p class="week-sum" id="wsum">Five tasks spread across your week.</p>
   </div>
 </section>
 
 <section class="search-sec" id="scripts">
-  <div class="wrap sec">
-    <h2 class="caps-md center narrow"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="M5 2.5l.6 1.4 1.4.6-1.4.6L5 6.5l-.6-1.4L3 4.5l1.4-.6z"/></svg>AI scripts built from <span class="gold-t">thousands of real client questions.</span></h2>
-    <div class="qs2" id="qs2">
-      <div class="qs2-l">
-        <p class="qs2-k">Real client questions</p>
-        <ul class="qfeed" id="qfeed"></ul>
-      </div>
-      <div class="qs2-ar" aria-hidden="true"></div>
-      <div class="qs2-r" aria-live="polite">
-        <p class="qs2-k">Your script<svg class="ai-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="M5 2.5l.6 1.4 1.4.6-1.4.6L5 6.5l-.6-1.4L3 4.5l1.4-.6z"/></svg></p>
-        <div class="scard" id="scard">
-          <div class="sl hk"><small>Hook</small><p></p></div>
-          <div class="sl"><small>Point 1</small><p></p></div>
-          <div class="sl"><small>Point 2</small><p></p></div>
-          <div class="sl"><small>Close</small><p></p></div>
-        </div>
-      </div>
-    </div>
+  <div class="wrap sec center">
+    <h2 class="caps-md narrow"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="M5 2.5l.6 1.4 1.4.6-1.4.6L5 6.5l-.6-1.4L3 4.5l1.4-.6z"/></svg>AI scripts built from <span class="gold-t">thousands of real client questions.</span></h2>
+    <div class="cred" aria-label="Real client questions and the opening lines the Studio writes for them"><div class="cred-in" id="cred"></div></div>
   </div>
 </section>
 
@@ -212,6 +180,6 @@
 
 <a class="sticky-cta" href="https://app.finfluencestudio.com/#join">Make my 3 free videos <span aria-hidden="true">→</span></a>
 
-<script src="/site.js?v=12" defer></script>
+<script src="/site.js?v=13" defer></script>
 </body>
 </html>
