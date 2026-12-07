@@ -57,9 +57,8 @@
       var t = setInterval(function () {
         n++; exSay.textContent = q.slice(0, n);
         if (n >= q.length) { clearInterval(t);
-          setTimeout(function () { exS.classList.add("struck") }, 500);
-          setTimeout(function () { exS.classList.add("fixed") }, 1100);
-          setTimeout(function () { exS.classList.add("out"); setTimeout(function () { ei = (ei + 1) % EX.length; exRun() }, 450) }, 4200);
+          setTimeout(function () { exS.classList.add("struck"); exS.classList.add("fixed") }, 900);
+          setTimeout(function () { exS.classList.add("out"); setTimeout(function () { ei = (ei + 1) % EX.length; exRun() }, 450) }, 4600);
         }
       }, 45);
     };
@@ -75,28 +74,23 @@
   ];
   /* question to video: each step changes the phone screen */
   var POST = ["My renewal letter just came. Should I renew with my bank or switch lenders?", "Leaving my job next month. Does my work life insurance end when I leave?", "Is it worth downsizing when smaller homes cost so much?", "Should I take CPP at 60, 65 or 70? So confused."];
-  var gT = $("#gType"), qb = $("#q2v"), rt = $("#recT"), qP = $("#qPost"), qH = $("#qHook"), qL = $("#qLine"), qV = $("#qVid");
-  if (gT && qb) {
+  var qb = $("#q2v"), rt = $("#recT"), qP = $("#qPost"), qH = $("#qHook"), qL = $("#qLine"), qV = $("#qVid"), qN = $("#qN"), qC = $("#qCap");
+  var CAP = ["A client asks a question online", "The Studio writes your script", "You read it and record", "Your edited video is ready to post"];
+  if (qb) {
     var qi = 0, recI;
     var stage = function (s) {
-      qb.dataset.s = s;
-      qb.querySelectorAll(".q2v-steps li").forEach(function (li) { li.classList.toggle("on", +li.dataset.s <= s); li.classList.toggle("now", +li.dataset.s === s) });
+      qb.dataset.s = s; qN.textContent = s; qC.textContent = CAP[s - 1];
+      qb.classList.remove("tick"); void qb.offsetWidth; qb.classList.add("tick");
       if (qV) { if (s === 4) { qV.currentTime = 0; var p = qV.play(); if (p && p.catch) p.catch(function () {}) } else qV.pause() }
     };
     var run = function () {
-      var q = Q[qi]; clearInterval(recI); gT.textContent = ""; qP.textContent = POST[qi]; qH.textContent = q[2]; qL.innerHTML = "<p>" + esc(q[2]) + "</p>"; if (rt) rt.textContent = "0:00";
+      var q = Q[qi]; clearInterval(recI); qP.textContent = POST[qi]; qH.textContent = q[2]; qL.innerHTML = "<p>" + esc(q[2]) + "</p>"; if (rt) rt.textContent = "0:00";
       stage(1);
-      if (reduce) { gT.textContent = q[0]; stage(4); return }
-      var n = 0, t = setInterval(function () {
-        n++; gT.textContent = q[0].slice(0, n);
-        if (n >= q[0].length) {
-          clearInterval(t);
-          setTimeout(function () { stage(2) }, 900);
-          setTimeout(function () { stage(3); var s = 0; recI = setInterval(function () { s++; if (rt) rt.textContent = "0:0" + Math.min(s, 9) }, 600) }, 3400);
-          setTimeout(function () { clearInterval(recI); stage(4) }, 6600);
-          setTimeout(function () { qi = (qi + 1) % Q.length; run() }, 10600);
-        }
-      }, 40);
+      if (reduce) { stage(4); return }
+      setTimeout(function () { stage(2) }, 2600);
+      setTimeout(function () { stage(3); var s = 0; recI = setInterval(function () { s++; if (rt) rt.textContent = "0:0" + Math.min(s, 9) }, 600) }, 5400);
+      setTimeout(function () { clearInterval(recI); stage(4) }, 8400);
+      setTimeout(function () { qi = (qi + 1) % Q.length; run() }, 12400);
     };
     seen(qb, run, "0px");
   }

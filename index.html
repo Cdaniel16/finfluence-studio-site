@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/site.css?v=10">
+<link rel="stylesheet" href="/site.css?v=11">
 </head>
 <body>
 
@@ -57,9 +57,9 @@
     </div>
     <div class="hero-r">
       <div class="duo">
-        <figure class="duo-c raw"><span class="duo-l">What you film</span><video src="/videos/ba-raw.mp4" poster="/videos/ba-raw.jpg" autoplay muted loop playsinline aria-label="A plain recording of an agent talking"></video></figure>
+        <figure class="duo-c raw"><figcaption class="duo-l">What you film</figcaption><div class="duo-v"><video src="/videos/ba-raw.mp4" poster="/videos/ba-raw.jpg" autoplay muted loop playsinline aria-label="A plain recording of an agent talking"></video></div></figure>
         <span class="duo-ar" aria-hidden="true"></span>
-        <figure class="duo-c done"><span class="duo-l gold-l">What you post</span><video src="/videos/ba-edit.mp4" poster="/videos/ba-edit.jpg" autoplay muted loop playsinline aria-label="The finished video with captions, pop-up posts and a licensed badge"></video></figure>
+        <figure class="duo-c done"><figcaption class="duo-l gold-l">What you post</figcaption><div class="duo-v"><video src="/videos/ba-edit.mp4" poster="/videos/ba-edit.jpg" autoplay muted loop playsinline aria-label="The finished video with captions, pop-up posts and a licensed badge"></video></div></figure>
       </div>
     </div>
   </div>
@@ -94,23 +94,14 @@
   <div class="wrap sec">
     <h2 class="caps-md center narrow"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="M5 2.5l.6 1.4 1.4.6-1.4.6L5 6.5l-.6-1.4L3 4.5l1.4-.6z"/></svg>AI scripts built from <span class="gold-t">thousands of real client questions.</span></h2>
     <div class="q2v" id="q2v" aria-live="polite">
-      <div class="q2v-l">
-        <div class="gbox"><div class="gbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span id="gType"></span><i class="caret" aria-hidden="true"></i></div></div>
-        <ol class="q2v-steps">
-          <li data-s="1">A client asks a question</li>
-          <li data-s="2">The Studio writes your script</li>
-          <li data-s="3">You read it and record</li>
-          <li data-s="4">Your video is ready to post</li>
-        </ol>
-      </div>
-      <div class="q2v-r">
-        <div class="phone-x" id="qPhone">
-          <div class="ph-notch"></div>
-          <div class="scr s1"><div class="post"><span class="post-h"><i>J</i><b>jess.renews</b><small>2h</small></span><p id="qPost"></p><span class="post-f">♡ 214 &nbsp; 💬 58</span></div></div>
-          <div class="scr s2"><svg class="ai-big" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="M5 2.5l.6 1.4 1.4.6-1.4.6L5 6.5l-.6-1.4L3 4.5l1.4-.6z"/></svg><small class="s2-k">Writing your script</small><p class="s2-h" id="qHook"></p><span class="shim"></span><span class="shim w2"></span><span class="shim w3"></span></div>
-          <div class="scr s3"><div class="ph-top"><span class="rec-dot"></span>REC <span id="recT">0:00</span></div><div class="tp"><div class="tp-in" id="qLine"></div></div><div class="ph-bot"><span class="ph-btn"></span></div></div>
-          <div class="scr s4"><video src="/videos/ba-edit.mp4" poster="/videos/ba-edit.jpg" muted loop playsinline preload="none" id="qVid"></video><div class="ph-done"><span>✓</span>Ready to post</div></div>
-        </div>
+      <div class="q2v-cap"><span class="q2v-n" id="qN">1</span><p id="qCap">A client asks a question online</p></div>
+      <div class="phone-x" id="qPhone">
+        <div class="bars"><i></i><i></i><i></i><i></i></div>
+        <div class="ph-notch"></div>
+        <div class="scr s1"><div class="post"><span class="post-h"><i>J</i><b>jess.renews</b><small>2h</small></span><p id="qPost"></p><span class="post-f">♡ 214 &nbsp; 💬 58</span></div></div>
+        <div class="scr s2"><svg class="ai-big" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="M5 2.5l.6 1.4 1.4.6-1.4.6L5 6.5l-.6-1.4L3 4.5l1.4-.6z"/></svg><small class="s2-k">Your script</small><p class="s2-h" id="qHook"></p><span class="shim"></span><span class="shim w2"></span><span class="shim w3"></span></div>
+        <div class="scr s3"><div class="ph-top"><span class="rec-dot"></span>REC <span id="recT">0:00</span></div><div class="tp"><div class="tp-in" id="qLine"></div></div><div class="ph-bot"><span class="ph-btn"></span></div></div>
+        <div class="scr s4"><video src="/videos/ba-edit.mp4" poster="/videos/ba-edit.jpg" muted loop playsinline preload="none" id="qVid"></video><div class="ph-done"><span>✓</span>Ready to post</div></div>
       </div>
     </div>
   </div>
@@ -156,17 +147,14 @@
 </section>
 
 <section class="guar-w">
-  <div class="wrap sec guar">
-    <svg class="seal2" viewBox="0 0 200 200" aria-hidden="true"><path d="M100.0 4.0 L111.2 14.7 L124.8 7.3 L132.9 20.5 L148.0 16.9 L152.4 31.8 L167.9 32.1 L168.2 47.6 L183.1 52.0 L179.5 67.1 L192.7 75.2 L185.3 88.8 L196.0 100.0 L185.3 111.2 L192.7 124.8 L179.5 132.9 L183.1 148.0 L168.2 152.4 L167.9 167.9 L152.4 168.2 L148.0 183.1 L132.9 179.5 L124.8 192.7 L111.2 185.3 L100.0 196.0 L88.8 185.3 L75.2 192.7 L67.1 179.5 L52.0 183.1 L47.6 168.2 L32.1 167.9 L31.8 152.4 L16.9 148.0 L20.5 132.9 L7.3 124.8 L14.7 111.2 L4.0 100.0 L14.7 88.8 L7.3 75.2 L20.5 67.1 L16.9 52.0 L31.8 47.6 L32.1 32.1 L47.6 31.8 L52.0 16.9 L67.1 20.5 L75.2 7.3 L88.8 14.7Z" fill="#F4C144"/><circle cx="100" cy="100" r="72" fill="none" stroke="#111418" stroke-width="2"/><circle cx="100" cy="100" r="66" fill="none" stroke="#111418" stroke-width="1" stroke-dasharray="2 4"/><text x="100" y="96" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="23" fill="#111418">NO-RISK</text><text x="100" y="122" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="23" fill="#111418">START</text></svg>
-    <div class="guar-r">
-      <h2 class="caps-md">You can't lose money trying this.</h2>
-      <ul class="promise2">
-        <li>Your first 3 videos are free, with no card.</li>
-        <li>Failed videos never cost a credit.</li>
-        <li>Changes to a video are always free.</li>
-        <li>Unused packs are refunded within 30 days.</li>
-      </ul>
-    </div>
+  <div class="wrap sec center">
+    <h2 class="caps-md narrow">You can't lose money trying this.</h2>
+    <ul class="promise3">
+      <li><b>3</b>free videos to start, with no card</li>
+      <li><b>$0</b>for any video that fails</li>
+      <li><b>$0</b>for changes to a video</li>
+      <li><b>30</b>days to refund an unused pack</li>
+    </ul>
   </div>
 </section>
 
@@ -203,6 +191,6 @@
 
 <a class="sticky-cta" href="https://app.finfluencestudio.com/#join">Make my 3 free videos <span aria-hidden="true">→</span></a>
 
-<script src="/site.js?v=10" defer></script>
+<script src="/site.js?v=11" defer></script>
 </body>
 </html>

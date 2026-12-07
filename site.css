@@ -623,3 +623,57 @@ h1,h2,h3{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-0
 @media (max-width:560px){.ex-say{font-size:36px}.ex-fix{font-size:16px;padding:12px 18px}.ex-stage{min-height:220px}.promise2{grid-template-columns:1fr}.seal2{width:150px;height:150px;flex-basis:150px}.post p{font-size:15px}.s2-h{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.ai-big,.shim{animation:none}.ex-say span::after,.ex-fix{transition:none}}
 .q2v>*{min-width:0}
+/* ===== v11 ===== */
+/* hero labels above videos */
+.duo{align-items:flex-end}
+.duo-c{background:none;border-radius:0;overflow:visible;aspect-ratio:auto;box-shadow:none;display:flex;flex-direction:column;gap:10px}
+.duo-c.raw{transform:none;opacity:1}
+.duo-c.done{box-shadow:none}
+.duo-v{border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:#111418;box-shadow:0 20px 50px rgba(15,23,42,.18)}
+.raw .duo-v{transform:scale(.94);transform-origin:bottom right;opacity:.92}
+.done .duo-v{box-shadow:0 26px 60px rgba(15,23,42,.28),0 0 0 3px #F4C144}
+.duo-l{position:static;align-self:flex-start;background:#E2E8F0;color:#334155}
+.duo-l.gold-l{background:#F4C144;color:#111418}
+.duo-ar{align-self:center;margin:30px -26px 0}
+
+/* objections: excuse moves up and fades, answer takes over */
+.ex-say span::after{display:none}
+.ex-say{transition:all .5s cubic-bezier(.2,.8,.2,1)}
+.struck .ex-say{font-size:30px;color:#94A3B8;transform:translateY(-6px)}
+.struck .ex-say span{color:#94A3B8}
+.ex-fix{background:none;color:#0F172A;padding:0;margin-top:6px;font:900 64px/1.05 Archivo,sans-serif;letter-spacing:-.02em;gap:16px;display:flex;align-items:center;justify-content:center;max-width:1000px}
+.ex-fix::before{flex:none;width:52px;height:52px;font-size:26px}
+@media (max-width:960px){.ex-fix{font-size:46px}.struck .ex-say{font-size:24px}}
+@media (max-width:560px){.ex-fix{font-size:32px;gap:10px}.ex-fix::before{width:34px;height:34px;font-size:17px}.struck .ex-say{font-size:19px}}
+
+/* scripts: one phone with story bars and a caption tied to it */
+.q2v{display:flex;flex-direction:column;align-items:center;gap:22px;grid-template-columns:none}
+.q2v-cap{display:flex;align-items:center;gap:14px;min-height:44px}
+.q2v-n{width:44px;height:44px;border-radius:50%;background:#111418;color:#F4C144;font:900 20px Archivo,sans-serif;display:flex;align-items:center;justify-content:center;flex:none}
+.q2v-cap p{margin:0;font:800 24px/1.2 Archivo,sans-serif;color:#0F172A}
+.q2v.tick .q2v-cap p,.q2v.tick .q2v-n{animation:capin .45s ease}
+@keyframes capin{from{opacity:0;transform:translateY(8px)}}
+.q2v .phone-x{width:270px;height:550px}
+.bars{position:absolute;top:40px;left:16px;right:16px;display:flex;gap:5px;z-index:5}
+.bars i{flex:1;height:4px;border-radius:2px;background:rgba(148,163,184,.45);overflow:hidden;position:relative}
+.bars i::after{content:"";position:absolute;inset:0;background:#F4C144;transform:scaleX(0);transform-origin:left}
+.q2v[data-s="1"] .bars i:nth-child(1)::after{animation:bar 2.6s linear forwards}
+.q2v[data-s="2"] .bars i:nth-child(1)::after,.q2v[data-s="3"] .bars i:nth-child(-n+2)::after,.q2v[data-s="4"] .bars i:nth-child(-n+3)::after{transform:scaleX(1)}
+.q2v[data-s="2"] .bars i:nth-child(2)::after{animation:bar 2.8s linear forwards}
+.q2v[data-s="3"] .bars i:nth-child(3)::after{animation:bar 3s linear forwards}
+.q2v[data-s="4"] .bars i:nth-child(4)::after{animation:bar 4s linear forwards}
+@keyframes bar{to{transform:scaleX(1)}}
+.scr{padding-top:64px}
+.s3 .ph-top{top:56px}
+@media (max-width:560px){.q2v-cap p{font-size:18px}.q2v-n{width:36px;height:36px;font-size:16px}.q2v .phone-x{width:240px;height:490px}}
+
+/* guarantee: four big numbers */
+.promise3{list-style:none;margin:40px auto 0;padding:0;max-width:1000px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.promise3 li{padding:26px 18px;border-radius:20px;background:#FFFFFF;border:1px solid #F1E3B8;font-size:16.5px;font-weight:600;line-height:1.4;color:#334155}
+.promise3 b{display:block;font:900 54px/1 Archivo,sans-serif;color:#111418;margin-bottom:10px}
+@media (max-width:960px){.promise3{grid-template-columns:1fr 1fr}}
+.ex-fix{display:block;text-align:center}
+.ex-fix::before{display:inline-flex;vertical-align:.12em;margin-right:14px}
+@media (max-width:560px){.ex-fix::before{margin-right:8px}}
+.raw .duo-v{transform:none}
+.duo-c.raw{flex-grow:.8}
