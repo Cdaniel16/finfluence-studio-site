@@ -775,3 +775,19 @@ h1,h2,h3{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-0
 .pair .h{font:800 22px/1.3 Archivo,sans-serif;color:#0F172A}
 @media (max-width:760px){.week{grid-template-columns:1fr 1fr}.day{min-height:0}.pair{grid-template-columns:1fr;gap:6px}.pair .ar{display:none}.pair .h{font-size:19px}.week-sum{font-size:22px}.cred{height:480px}}
 @media (prefers-reduced-motion:reduce){.cred-in{animation:none}.cred{height:auto;-webkit-mask-image:none;mask-image:none}.cred-in .pair[aria-hidden]{display:none}}
+/* ===== v14: livelier week toggle ===== */
+.tog{position:relative}
+.tog button{position:relative;z-index:1;background:transparent!important}
+.tog button[aria-pressed=true]{color:#FFFFFF}
+.tog-pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:#111418;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .45s}
+.tog.is-new .tog-pill{transform:translateX(100%);background:#F4C144}
+.tog.is-new button[aria-pressed=true]{color:#111418}
+.tog button{min-width:190px}
+.blk{transform-origin:center}
+.blk.x{transform:scale(.6) translateY(-20px)}
+.new .day{border-color:#EEF2F6}
+.new .day:nth-child(3){border-color:#F4C144;box-shadow:0 0 0 3px rgba(244,193,68,.35),0 10px 30px rgba(244,193,68,.25);transform:translateY(-4px)}
+.day{transition:all .45s}
+.week-sum{transition:color .3s}
+.ex-sec .week-sum{min-height:1.2em}
+@media (max-width:560px){.tog button{min-width:0;padding:0 14px;font-size:14.5px}}

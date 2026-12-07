@@ -42,6 +42,7 @@
   var setWeek = function (nw) {
     togs.forEach(function (x) { x.setAttribute("aria-pressed", (x.dataset.w === "new") === nw) });
     wk.className = "week " + (nw ? "new" : "old");
+    var tg = document.querySelector(".tog"); if (tg) tg.classList.toggle("is-new", nw);
     wk.querySelectorAll(".blk").forEach(function (k) {
       if (k.dataset.new) { if (!k.dataset.old) k.dataset.old = k.textContent; k.textContent = nw ? k.dataset.new : k.dataset.old }
       else k.classList.toggle("x", nw);
@@ -50,7 +51,9 @@
   };
   if (wk) {
     togs.forEach(function (b) { b.addEventListener("click", function () { touched = true; setWeek(b.dataset.w === "new") }) });
-    if (!reduce) seen(wk, function () { setTimeout(function () { if (!touched) setWeek(true) }, 2200) }, "0px 0px -30% 0px");
+    if (!reduce) seen(wk, function () {
+      var nw = false, loop = setInterval(function () { if (touched) return clearInterval(loop); nw = !nw; setWeek(nw) }, 3200);
+    }, "0px 0px -30% 0px");
   }
 
   /* search: types one real client question after another */
