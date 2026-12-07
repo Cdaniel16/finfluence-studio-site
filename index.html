@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/site.css?v=6">
+<link rel="stylesheet" href="/site.css?v=7">
 </head>
 <body>
 
@@ -55,24 +55,11 @@
       </ul>
       <p class="trust">Made by REMIC, which has trained over 150,000 finance pros since 2010.</p>
     </div>
-    <div class="hero-r" aria-hidden="true">
-      <div class="phone-x">
-        <div class="ph-notch"></div>
-        <div class="ph-top"><span class="rec-dot"></span>REC <span id="recT">0:00</span></div>
-        <div class="tp"><div class="tp-in">
-          <p>My client's renewal letter came last week.</p>
-          <p>The first thing I told her was not to sign it.</p>
-          <p>Your bank mails it early on purpose.</p>
-          <p>They're hoping you sign without shopping around.</p>
-          <p>When your mortgage renews, you can usually switch lenders without a penalty.</p>
-          <p>So before you sign, ask three other lenders for a rate.</p>
-          <p>My client's renewal letter came last week.</p>
-          <p>The first thing I told her was not to sign it.</p>
-        </div></div>
-        <div class="ph-bot"><span class="ph-btn"></span></div>
+    <div class="hero-r">
+      <div class="hv">
+        <video id="hv" src="/videos/welcome.mp4" poster="/videos/welcome.jpg" preload="none" playsinline aria-label="Welcome to the Studio, a 1-minute video"></video>
+        <button class="play" id="hvPlay" type="button" aria-label="Play the 1-minute welcome video"><svg width="26" height="26" viewBox="0 0 24 24" fill="#0F172A" aria-hidden="true"><polygon points="8 5 20 12 8 19 8 5"/></svg></button>
       </div>
-      <span class="ph-tag t1">Script written for you</span>
-      <span class="ph-tag t2">It scrolls while you talk</span>
     </div>
   </div>
 </section>
@@ -105,12 +92,27 @@
 </section>
 
 <section class="search-sec">
-  <div class="wrap sec center">
-    <h2 class="caps-md narrow">Every script starts with a real question your clients are asking.</h2>
-    <p class="body narrow">We research thousands of real client questions from searches and online posts every week, so you always know what to film next.</p>
-    <div class="gbox" aria-live="polite">
-      <div class="gbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span id="gType"></span><i class="caret" aria-hidden="true"></i><span class="gwho" id="gWho"></span></div>
-      <div class="gans" id="gAns"><div><small>Your opening line, written by the Studio:</small><p id="hLine"></p></div></div>
+  <div class="wrap sec">
+    <h2 class="caps-md center narrow">AI scripts built from <span class="gold-t">thousands of real client questions.</span></h2>
+    <div class="q2v" id="q2v" aria-live="polite">
+      <div class="q2v-l">
+        <div class="gbox"><div class="gbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span id="gType"></span><i class="caret" aria-hidden="true"></i></div></div>
+        <ol class="q2v-steps">
+          <li data-s="1">A client asks a question</li>
+          <li data-s="2">The Studio writes your script</li>
+          <li data-s="3">You read it and record</li>
+          <li data-s="4">Your video is ready to post</li>
+        </ol>
+      </div>
+      <div class="q2v-r">
+        <div class="phone-x" id="qPhone">
+          <div class="ph-notch"></div>
+          <div class="ph-top"><span class="rec-dot"></span>REC <span id="recT">0:00</span></div>
+          <div class="tp"><div class="tp-in" id="qLine"></div></div>
+          <div class="ph-done"><span>✓</span>Ready to post</div>
+          <div class="ph-bot"><span class="ph-btn"></span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -118,22 +120,17 @@
 <section id="does" class="dark">
   <div class="wrap sec">
     <h2 class="caps-md white center narrow">Getting clients from video isn't luck. It's a format you repeat every week.</h2>
-    <div class="edit-demo" aria-hidden="true">
-      <div class="ed-col">
-        <p class="ed-h">What you film</p>
-        <div class="strip raw"><span class="seg ok">Hook</span><span class="seg bad">um...</span><span class="seg bad">Take 2</span><span class="seg ok">Point 1</span><span class="seg bad">pause</span><span class="seg ok">Point 2</span><span class="seg bad">sorry</span><span class="seg ok">Close</span></div>
-      </div>
-      <div class="ed-arrow"><span>The Studio edits it</span></div>
-      <div class="ed-col">
-        <p class="ed-h">What you post</p>
-        <div class="strip done"><span class="seg ok">Hook</span><span class="seg ok">Point 1</span><span class="seg ok">Point 2</span><span class="seg ok">Close</span></div>
-        <ul class="ed-adds"><li>Pauses and retakes cut</li><li>Captions added</li><li>Headline on top</li><li>Your licence line on the end</li></ul>
-      </div>
+    <p class="body grey center narrow">Pick a format that works, and the Studio gives you a new topic for it every week.</p>
+    <div class="weeks" id="weeks" aria-label="Four weeks of one series">
+      <div class="wk"><small>Week 1</small><i>Did you know</i><p>You can switch lenders at renewal without a penalty.</p><span class="wk-s">Posted</span></div>
+      <div class="wk"><small>Week 2</small><i>Did you know</i><p>Your bank mails your renewal letter early on purpose.</p><span class="wk-s">Posted</span></div>
+      <div class="wk"><small>Week 3</small><i>Did you know</i><p>Your renewal offer isn't final until you sign it.</p><span class="wk-s">Posted</span></div>
+      <div class="wk"><small>Week 4</small><i>Did you know</i><p>Signing your renewal the day it arrives can cost you more.</p><span class="wk-s">Posted</span></div>
     </div>
     <div class="feats">
-      <div class="feat"><b>Real client questions</b><span>Every client type comes with the questions they're really asking, ready to film.</span></div>
+      <div class="feat"><b>Real client questions</b><span>Every client type comes with the questions they're really asking.</span></div>
       <div class="feat"><b>12 hooks for every video</b><span>Pick the opening line that sounds most like you.</span></div>
-      <div class="feat"><b>A series you can repeat</b><span>Keep the same format every week, and only change the topic.</span></div>
+      <div class="feat"><b>Edited for you</b><span>Pauses cut, captions added and your licence line on the end.</span></div>
       <div class="feat"><b>A link page that gets leads</b><span>Viewers get a free checklist and your booking link.</span></div>
     </div>
   </div>
@@ -189,8 +186,7 @@
         <li><b>Changes don't cost extra.</b> Fixing a word, a style or the music is free.</li>
         <li><b>Unused packs get a full refund.</b> Just email us within 30 days of buying.</li>
       </ul>
-      <p class="sig"><span class="sig-n">Cain Daniel</span><span class="sig-r">President, REMIC</span></p>
-    </div>
+          </div>
   </div>
 </section>
 
@@ -227,6 +223,6 @@
 
 <a class="sticky-cta" href="https://app.finfluencestudio.com/#join">Make my 3 free videos <span aria-hidden="true">→</span></a>
 
-<script src="/site.js?v=6" defer></script>
+<script src="/site.js?v=7" defer></script>
 </body>
 </html>

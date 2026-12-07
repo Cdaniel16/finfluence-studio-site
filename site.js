@@ -8,9 +8,12 @@
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); fn() } }, { rootMargin: margin || "0px 0px -15% 0px" }); io.observe(el);
   };
 
-  /* hero phone: recording timer */
-  var rt = $("#recT");
-  if (rt) { var s = 0; setInterval(function () { s = (s + 1) % 60; rt.textContent = "0:" + (s < 10 ? "0" : "") + s }, 1000) }
+  /* hero video */
+  var hv = $("#hv"), hp = $("#hvPlay");
+  if (hv && hp) {
+    hp.addEventListener("click", function () { hv.parentNode.classList.add("playing"); hv.controls = true; hv.play() });
+    hv.addEventListener("play", function () { hv.parentNode.classList.add("playing"); hv.controls = true });
+  }
 
   /* video player with the Studio's own explainer videos */
   var V = [
@@ -50,25 +53,26 @@
     ["is it worth downsizing when smaller homes cost so much", "Real estate", "A client asked me if downsizing is still worth it when smaller homes cost so much, and here is what I told her."],
     ["should I take CPP at 60, 65 or 70", "Financial advisor", "Taking CPP at 60 or at 70 can change your income for life, so here is how to tell which one fits you."]
   ];
-  var gT = $("#gType"), gW = $("#gWho"), hL = $("#hLine"), ga = $("#gAns");
-  if (gT) {
-    var qi = 0;
-    var show = function () {
-      var q = Q[qi]; gW.textContent = q[1]; gW.classList.remove("on"); ga.classList.remove("on");
-      if (reduce) { gT.textContent = q[0]; hL.textContent = q[2]; gW.classList.add("on"); ga.classList.add("on"); return }
-      var n = 0; gT.textContent = "";
-      setTimeout(function () {
-        var t = setInterval(function () {
-          n++; gT.textContent = q[0].slice(0, n);
-          if (n >= q[0].length) {
-            clearInterval(t); hL.textContent = q[2]; gW.classList.add("on");
-            setTimeout(function () { ga.classList.add("on") }, 500);
-            setTimeout(function () { ga.classList.remove("on"); setTimeout(function () { qi = (qi + 1) % Q.length; show() }, 500) }, 7500);
-          }
-        }, 45);
-      }, 300);
+  /* question to video: type the question, show the script on the phone, record, then ready */
+  var gT = $("#gType"), qL = $("#qLine"), qb = $("#q2v"), rt = $("#recT");
+  if (gT && qb) {
+    var qi = 0, timers = [], later = function (f, ms) { timers.push(setTimeout(f, ms)) };
+    var stage = function (s) { qb.dataset.s = s; qb.querySelectorAll(".q2v-steps li").forEach(function (li) { li.classList.toggle("on", +li.dataset.s <= s); li.classList.toggle("now", +li.dataset.s === s) }) };
+    var run = function () {
+      var q = Q[qi]; stage(1); gT.textContent = ""; qL.innerHTML = ""; if (rt) rt.textContent = "0:00";
+      if (reduce) { gT.textContent = q[0]; qL.innerHTML = "<p>" + esc(q[2]) + "</p>"; stage(4); return }
+      var n = 0, t = setInterval(function () {
+        n++; gT.textContent = q[0].slice(0, n);
+        if (n >= q[0].length) {
+          clearInterval(t);
+          later(function () { stage(2); qL.innerHTML = "<p>" + esc(q[2]) + "</p>" }, 700);
+          later(function () { stage(3); var s = 0; var c = setInterval(function () { s++; if (rt) rt.textContent = "0:0" + s; if (s >= 4) clearInterval(c) }, 700) }, 2600);
+          later(function () { stage(4) }, 5800);
+          later(function () { qi = (qi + 1) % Q.length; run() }, 8800);
+        }
+      }, 42);
     };
-    seen($(".search-sec"), show, "0px");
+    seen(qb, run, "0px");
   }
 
   /* packs: same list as the Studio's sign-up page */
