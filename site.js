@@ -37,32 +37,19 @@
     });
   }
 
-  /* objections: type the excuse, strike it out, show the fix */
-  var EX = [
-    ["I never know what to say.", "You get real client questions and a script for each."],
-    ["I freeze up on camera.", "Your script scrolls while you talk."],
-    ["Editing takes me hours.", "You film it, and we edit it."],
-    ["I don't have time.", "One question, one take, and you're done."]
-  ];
-  var exS = $("#exStage"), exSay = $("#exSay"), exFix = $("#exFix"), exD = $("#exDots");
-  if (exS) {
-    exD.innerHTML = EX.map(function () { return "<i></i>" }).join("");
-    var ei = 0;
-    var exRun = function () {
-      var e = EX[ei], q = "\u201C" + e[0] + "\u201D";
-      exS.className = "ex-stage"; exFix.textContent = e[1];
-      exD.querySelectorAll("i").forEach(function (d, k) { d.classList.toggle("on", k === ei) });
-      if (reduce) { exSay.textContent = q; exS.className = "ex-stage struck fixed"; return }
-      var n = 0; exSay.textContent = "";
-      var t = setInterval(function () {
-        n++; exSay.textContent = q.slice(0, n);
-        if (n >= q.length) { clearInterval(t);
-          setTimeout(function () { exS.classList.add("struck"); exS.classList.add("fixed") }, 900);
-          setTimeout(function () { exS.classList.add("out"); setTimeout(function () { ei = (ei + 1) % EX.length; exRun() }, 450) }, 4600);
-        }
-      }, 45);
+  /* what's stopping you: pick a reason, see the fix */
+  var pkT = $("#pickTabs"), pkP = $("#pickPanel");
+  if (pkT) {
+    var pks = pkT.querySelectorAll(".pk"), pvs = pkP.querySelectorAll(".pv"), auto = true, pi = 0, pkTimer;
+    var pickI = function (i, user) {
+      pi = i;
+      pks.forEach(function (b, k) { b.setAttribute("aria-selected", k === i ? "true" : "false"); b.tabIndex = k === i ? 0 : -1 });
+      pvs.forEach(function (v, k) { var on = k === i; v.classList.toggle("on", on); v.querySelectorAll("video").forEach(function (vd) { if (on && !reduce) { var p = vd.play(); if (p && p.catch) p.catch(function () {}) } else vd.pause() }) });
+      if (user) { auto = false; clearInterval(pkTimer) }
     };
-    seen(exS, exRun, "0px");
+    pkT.addEventListener("click", function (e) { var b = e.target.closest(".pk"); if (b) pickI(+b.dataset.i, true) });
+    pkT.addEventListener("keydown", function (e) { if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); pickI((pi + 1) % pks.length, true); pks[pi].focus() } if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); pickI((pi + 3) % pks.length, true); pks[pi].focus() } });
+    if (!reduce) seen(pkT, function () { pkTimer = setInterval(function () { if (auto) pickI((pi + 1) % pks.length) }, 4500) });
   }
 
   /* search: types one real client question after another */
@@ -72,27 +59,29 @@
     ["is it worth downsizing when smaller homes cost so much", "Real estate", "A client asked me if downsizing is still worth it when smaller homes cost so much, and here is what I told her."],
     ["should I take CPP at 60, 65 or 70", "Financial advisor", "Taking CPP at 60 or at 70 can change your income for life, so here is how to tell which one fits you."]
   ];
-  /* question to video: each step changes the phone screen */
-  var POST = ["My renewal letter just came. Should I renew with my bank or switch lenders?", "Leaving my job next month. Does my work life insurance end when I leave?", "Is it worth downsizing when smaller homes cost so much?", "Should I take CPP at 60, 65 or 70? So confused."];
-  var qb = $("#q2v"), rt = $("#recT"), qP = $("#qPost"), qH = $("#qHook"), qL = $("#qLine"), qV = $("#qVid"), qN = $("#qN"), qC = $("#qCap");
-  var CAP = ["A client asks a question online", "The Studio writes your script", "You read it and record", "Your edited video is ready to post"];
-  if (qb) {
-    var qi = 0, recI;
-    var stage = function (s) {
-      qb.dataset.s = s; qN.textContent = s; qC.textContent = CAP[s - 1];
-      qb.classList.remove("tick"); void qb.offsetWidth; qb.classList.add("tick");
-      if (qV) { if (s === 4) { qV.currentTime = 0; var p = qV.play(); if (p && p.catch) p.catch(function () {}) } else qV.pause() }
+  /* questions in, script out */
+  var SC = [
+    ["Mortgage", "Should I renew with my bank or switch lenders?", ["Did you know you can switch lenders when your mortgage renews, and you usually don\u2019t pay a penalty?", "Your bank mails your renewal offer early, hoping you'll just sign it.", "At renewal, you can usually move to another lender without a penalty.", "Before you sign, ask a broker to compare offers for you."]],
+    ["Life insurance", "Does my work life insurance end when I leave my job?", ["Did you know the life insurance from your job usually ends the day the job does?", "Group coverage is usually tied to your employer.", "It's often only one or two times your salary.", "Check your benefits booklet before you count on it."]],
+    ["Real estate", "Is downsizing worth it when smaller homes cost so much?", ["A client asked me if downsizing is still worth it, and here's what I told her.", "First, add up selling costs, moving and land transfer tax.", "Then compare that with the money you'd actually free up.", "The answer is different for every family, so run your own numbers."]],
+    ["Financial advisor", "Should I take CPP at 60, 65 or 70?", ["Taking CPP at 60 or at 70 can change your income for life.", "Taking it at 60 lowers your monthly payment for the rest of your life.", "Waiting until 70 raises it for the rest of your life.", "Your health and your other income decide which one fits you."]]
+  ];
+  var EXTRA = [["Mortgage", "Can my parents help with my down payment?"], ["Life insurance", "Do I need a medical exam for life insurance?"], ["Real estate", "How much does it cost to sell a house in Ontario?"], ["Financial advisor", "How much do I need to retire in Canada?"]];
+  var qf = $("#qfeed"), sc2 = $("#scard");
+  if (qf && sc2) {
+    var feed = [];
+    SC.forEach(function (s, k) { feed.push({ t: s[0], q: s[1], k: k }); feed.push({ t: EXTRA[k][0], q: EXTRA[k][1] }) });
+    qf.innerHTML = feed.map(function (f, n) { return '<li class="qc" data-n="' + n + '"><small>' + esc(f.t) + "</small>" + esc(f.q) + "</li>" }).join("");
+    var lis = qf.querySelectorAll(".qc"), slots = sc2.querySelectorAll(".sl p"), si = 0;
+    var showS = function () {
+      var s = SC[si];
+      lis.forEach(function (li) { li.classList.toggle("on", feed[+li.dataset.n].k === si) });
+      sc2.classList.remove("in"); void sc2.offsetWidth;
+      slots.forEach(function (p, k) { p.textContent = s[2][k] });
+      sc2.classList.add("in");
     };
-    var run = function () {
-      var q = Q[qi]; clearInterval(recI); qP.textContent = POST[qi]; qH.textContent = q[2]; qL.innerHTML = "<p>" + esc(q[2]) + "</p>"; if (rt) rt.textContent = "0:00";
-      stage(1);
-      if (reduce) { stage(4); return }
-      setTimeout(function () { stage(2) }, 2600);
-      setTimeout(function () { stage(3); var s = 0; recI = setInterval(function () { s++; if (rt) rt.textContent = "0:0" + Math.min(s, 9) }, 600) }, 5400);
-      setTimeout(function () { clearInterval(recI); stage(4) }, 8400);
-      setTimeout(function () { qi = (qi + 1) % Q.length; run() }, 12400);
-    };
-    seen(qb, run, "0px");
+    showS();
+    if (!reduce) seen(qf, function () { setInterval(function () { si = (si + 1) % SC.length; showS() }, 5000) });
   }
 
   /* packs: same list as the Studio's sign-up page */
