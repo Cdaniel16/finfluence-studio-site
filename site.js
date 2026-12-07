@@ -8,15 +8,9 @@
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); fn() } }, { rootMargin: margin || "0px 0px -15% 0px" }); io.observe(el);
   };
 
-  /* hero: the last words flip between clients, referrals and booked calls */
-  var flip = $("#flip");
-  if (flip && !reduce) {
-    var fi = 0, n = flip.children.length;
-    setInterval(function () {
-      fi++; flip.style.transition = "transform .5s cubic-bezier(.2,.8,.2,1)"; flip.style.transform = "translateY(" + (-fi * 100 / n) + "%)";
-      if (fi === n - 1) setTimeout(function () { flip.style.transition = "none"; flip.style.transform = "translateY(0)"; fi = 0 }, 600);
-    }, 2400);
-  }
+  /* hero phone: recording timer */
+  var rt = $("#recT");
+  if (rt) { var s = 0; setInterval(function () { s = (s + 1) % 60; rt.textContent = "0:" + (s < 10 ? "0" : "") + s }, 1000) }
 
   /* video player with the Studio's own explainer videos */
   var V = [
@@ -44,13 +38,10 @@
     });
   }
 
-  /* chat: messages appear one by one when the section comes into view */
-  var chat = $("#chat");
-  if (chat) {
-    var msgs = chat.querySelectorAll(".msg");
-    if (reduce) msgs.forEach(function (m) { m.classList.add("in") });
-    else seen(chat, function () { msgs.forEach(function (m, i) { setTimeout(function () { m.classList.add("in") }, i * 450) }) });
-  }
+  /* objection cards flip to show the fix */
+  document.querySelectorAll(".fc").forEach(function (c) {
+    c.addEventListener("click", function () { var on = c.getAttribute("aria-pressed") !== "true"; c.setAttribute("aria-pressed", on) });
+  });
 
   /* search: types one real client question after another */
   var Q = [
@@ -59,21 +50,23 @@
     ["is it worth downsizing when smaller homes cost so much", "Real estate", "A client asked me if downsizing is still worth it when smaller homes cost so much, and here is what I told her."],
     ["should I take CPP at 60, 65 or 70", "Financial advisor", "Taking CPP at 60 or at 70 can change your income for life, so here is how to tell which one fits you."]
   ];
-  var gT = $("#gType"), gW = $("#gWho"), hL = $("#hLine"), hk = $(".hookline");
+  var gT = $("#gType"), gW = $("#gWho"), hL = $("#hLine"), ga = $("#gAns");
   if (gT) {
     var qi = 0;
     var show = function () {
-      var q = Q[qi]; gW.textContent = q[1]; gW.classList.remove("on"); hk.classList.remove("on");
-      if (reduce) { gT.textContent = q[0]; hL.textContent = q[2]; gW.classList.add("on"); hk.classList.add("on"); return }
+      var q = Q[qi]; gW.textContent = q[1]; gW.classList.remove("on"); ga.classList.remove("on");
+      if (reduce) { gT.textContent = q[0]; hL.textContent = q[2]; gW.classList.add("on"); ga.classList.add("on"); return }
       var n = 0; gT.textContent = "";
-      var t = setInterval(function () {
-        n++; gT.textContent = q[0].slice(0, n);
-        if (n >= q[0].length) {
-          clearInterval(t); hL.textContent = q[2]; gW.classList.add("on");
-          setTimeout(function () { hk.classList.add("on") }, 350);
-          setTimeout(function () { qi = (qi + 1) % Q.length; show() }, 4200);
-        }
-      }, 45);
+      setTimeout(function () {
+        var t = setInterval(function () {
+          n++; gT.textContent = q[0].slice(0, n);
+          if (n >= q[0].length) {
+            clearInterval(t); hL.textContent = q[2]; gW.classList.add("on");
+            setTimeout(function () { ga.classList.add("on") }, 500);
+            setTimeout(function () { ga.classList.remove("on"); setTimeout(function () { qi = (qi + 1) % Q.length; show() }, 500) }, 7500);
+          }
+        }, 45);
+      }, 300);
     };
     seen($(".search-sec"), show, "0px");
   }
