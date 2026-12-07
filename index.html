@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/site.css?v=9">
+<link rel="stylesheet" href="/site.css?v=10">
 </head>
 <body>
 
@@ -29,7 +29,7 @@
     <a class="logo" href="/" aria-label="FinFluence Studio home"><span class="logo-f" aria-hidden="true">F</span><span>FinFluence <span class="gold-t">Studio</span></span></a>
     <nav class="nav" aria-label="Main">
       <a class="hide-sm" href="#watch">How it works</a>
-      <a class="hide-sm" href="#does">What it does</a>
+      <a class="hide-sm" href="#scripts">AI scripts</a>
       <a class="hide-sm" href="#price">Pricing</a>
       <a href="https://app.finfluencestudio.com/#signin">Sign in</a>
       <a class="btn btn-sm hide-xs" href="https://app.finfluencestudio.com/#join">Make 3 free videos</a>
@@ -79,25 +79,20 @@
   </div>
 </section>
 
-<section>
-  <div class="wrap sec">
-    <div class="qs-w">
-      <div class="qs-l">
-        <h2 class="caps-md">Why agents say they don't post.</h2>
-      </div>
-      <div class="quotes">
-        <blockquote class="qt"><p class="qt-q">“I never know what to say.”</p><p class="qt-a">You get real client questions and a script for each.</p></blockquote>
-        <blockquote class="qt"><p class="qt-q">“I freeze up on camera.”</p><p class="qt-a">Your script scrolls while you talk, so you just read it.</p></blockquote>
-        <blockquote class="qt"><p class="qt-q">“Editing takes me hours.”</p><p class="qt-a">You film it, and we edit it for you.</p></blockquote>
-        <blockquote class="qt"><p class="qt-q">“I don't have time.”</p><p class="qt-a">You pick a question and press record, and that's it.</p></blockquote>
-      </div>
+<section class="ex-sec">
+  <div class="wrap sec center">
+    <p class="ex-k">Why agents don't post</p>
+    <div class="ex-stage" id="exStage" aria-live="polite">
+      <p class="ex-say"><span id="exSay"></span></p>
+      <p class="ex-fix" id="exFix"></p>
     </div>
+    <div class="ex-dots" id="exDots" aria-hidden="true"></div>
   </div>
 </section>
 
-<section class="search-sec">
+<section class="search-sec" id="scripts">
   <div class="wrap sec">
-    <h2 class="caps-md center narrow">AI scripts built from <span class="gold-t">thousands of real client questions.</span></h2>
+    <h2 class="caps-md center narrow"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="M5 2.5l.6 1.4 1.4.6-1.4.6L5 6.5l-.6-1.4L3 4.5l1.4-.6z"/></svg>AI scripts built from <span class="gold-t">thousands of real client questions.</span></h2>
     <div class="q2v" id="q2v" aria-live="polite">
       <div class="q2v-l">
         <div class="gbox"><div class="gbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span id="gType"></span><i class="caret" aria-hidden="true"></i></div></div>
@@ -111,31 +106,12 @@
       <div class="q2v-r">
         <div class="phone-x" id="qPhone">
           <div class="ph-notch"></div>
-          <div class="ph-top"><span class="rec-dot"></span>REC <span id="recT">0:00</span></div>
-          <div class="tp"><div class="tp-in" id="qLine"></div></div>
-          <div class="ph-done"><span>✓</span>Ready to post</div>
-          <div class="ph-bot"><span class="ph-btn"></span></div>
+          <div class="scr s1"><div class="post"><span class="post-h"><i>J</i><b>jess.renews</b><small>2h</small></span><p id="qPost"></p><span class="post-f">♡ 214 &nbsp; 💬 58</span></div></div>
+          <div class="scr s2"><svg class="ai-big" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="M5 2.5l.6 1.4 1.4.6-1.4.6L5 6.5l-.6-1.4L3 4.5l1.4-.6z"/></svg><small class="s2-k">Writing your script</small><p class="s2-h" id="qHook"></p><span class="shim"></span><span class="shim w2"></span><span class="shim w3"></span></div>
+          <div class="scr s3"><div class="ph-top"><span class="rec-dot"></span>REC <span id="recT">0:00</span></div><div class="tp"><div class="tp-in" id="qLine"></div></div><div class="ph-bot"><span class="ph-btn"></span></div></div>
+          <div class="scr s4"><video src="/videos/ba-edit.mp4" poster="/videos/ba-edit.jpg" muted loop playsinline preload="none" id="qVid"></video><div class="ph-done"><span>✓</span>Ready to post</div></div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="does" class="dark">
-  <div class="wrap sec">
-    <h2 class="caps-md white center narrow">Getting clients from video isn't luck. It's a format you repeat every week.</h2>
-    <p class="body grey center narrow">Pick a format that works, and the Studio gives you a new topic for it every week.</p>
-    <div class="weeks" id="weeks" aria-label="Four weeks of one series">
-      <div class="wk"><small>Week 1</small><i>Did you know</i><p>You can switch lenders at renewal without a penalty.</p><span class="wk-s">Posted</span></div>
-      <div class="wk"><small>Week 2</small><i>Did you know</i><p>Your bank mails your renewal letter early on purpose.</p><span class="wk-s">Posted</span></div>
-      <div class="wk"><small>Week 3</small><i>Did you know</i><p>Your renewal offer isn't final until you sign it.</p><span class="wk-s">Posted</span></div>
-      <div class="wk"><small>Week 4</small><i>Did you know</i><p>Signing your renewal the day it arrives can cost you more.</p><span class="wk-s">Posted</span></div>
-    </div>
-    <div class="feats">
-      <div class="feat"><b>Real client questions</b><span>Every client type comes with the questions they're really asking.</span></div>
-      <div class="feat"><b>12 hooks for every video</b><span>Pick the opening line that sounds most like you.</span></div>
-      <div class="feat"><b>Edited for you</b><span>Pauses cut, captions added and your licence line on the end.</span></div>
-      <div class="feat"><b>A link page that gets leads</b><span>Viewers get a free checklist and your booking link.</span></div>
     </div>
   </div>
 </section>
@@ -180,17 +156,17 @@
 </section>
 
 <section class="guar-w">
-  <div class="wrap sec">
-    <div class="cert">
-      <p class="cert-k">Our promise to you</p>
-      <h2 class="caps-md center">The no-risk start</h2>
-      <ul class="checks2">
-        <li><b>Your first 3 videos are free.</b> You don't give us a card to start.</li>
-        <li><b>You never pay for a video that fails.</b> The credit comes back on its own.</li>
-        <li><b>Changes don't cost extra.</b> Fixing a word, a style or the music is free.</li>
-        <li><b>Unused packs get a full refund.</b> Just email us within 30 days of buying.</li>
+  <div class="wrap sec guar">
+    <svg class="seal2" viewBox="0 0 200 200" aria-hidden="true"><path d="M100.0 4.0 L111.2 14.7 L124.8 7.3 L132.9 20.5 L148.0 16.9 L152.4 31.8 L167.9 32.1 L168.2 47.6 L183.1 52.0 L179.5 67.1 L192.7 75.2 L185.3 88.8 L196.0 100.0 L185.3 111.2 L192.7 124.8 L179.5 132.9 L183.1 148.0 L168.2 152.4 L167.9 167.9 L152.4 168.2 L148.0 183.1 L132.9 179.5 L124.8 192.7 L111.2 185.3 L100.0 196.0 L88.8 185.3 L75.2 192.7 L67.1 179.5 L52.0 183.1 L47.6 168.2 L32.1 167.9 L31.8 152.4 L16.9 148.0 L20.5 132.9 L7.3 124.8 L14.7 111.2 L4.0 100.0 L14.7 88.8 L7.3 75.2 L20.5 67.1 L16.9 52.0 L31.8 47.6 L32.1 32.1 L47.6 31.8 L52.0 16.9 L67.1 20.5 L75.2 7.3 L88.8 14.7Z" fill="#F4C144"/><circle cx="100" cy="100" r="72" fill="none" stroke="#111418" stroke-width="2"/><circle cx="100" cy="100" r="66" fill="none" stroke="#111418" stroke-width="1" stroke-dasharray="2 4"/><text x="100" y="96" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="23" fill="#111418">NO-RISK</text><text x="100" y="122" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="23" fill="#111418">START</text></svg>
+    <div class="guar-r">
+      <h2 class="caps-md">You can't lose money trying this.</h2>
+      <ul class="promise2">
+        <li>Your first 3 videos are free, with no card.</li>
+        <li>Failed videos never cost a credit.</li>
+        <li>Changes to a video are always free.</li>
+        <li>Unused packs are refunded within 30 days.</li>
       </ul>
-          </div>
+    </div>
   </div>
 </section>
 
@@ -227,6 +203,6 @@
 
 <a class="sticky-cta" href="https://app.finfluencestudio.com/#join">Make my 3 free videos <span aria-hidden="true">→</span></a>
 
-<script src="/site.js?v=9" defer></script>
+<script src="/site.js?v=10" defer></script>
 </body>
 </html>

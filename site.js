@@ -37,6 +37,35 @@
     });
   }
 
+  /* objections: type the excuse, strike it out, show the fix */
+  var EX = [
+    ["I never know what to say.", "You get real client questions and a script for each."],
+    ["I freeze up on camera.", "Your script scrolls while you talk."],
+    ["Editing takes me hours.", "You film it, and we edit it."],
+    ["I don't have time.", "One question, one take, and you're done."]
+  ];
+  var exS = $("#exStage"), exSay = $("#exSay"), exFix = $("#exFix"), exD = $("#exDots");
+  if (exS) {
+    exD.innerHTML = EX.map(function () { return "<i></i>" }).join("");
+    var ei = 0;
+    var exRun = function () {
+      var e = EX[ei], q = "\u201C" + e[0] + "\u201D";
+      exS.className = "ex-stage"; exFix.textContent = e[1];
+      exD.querySelectorAll("i").forEach(function (d, k) { d.classList.toggle("on", k === ei) });
+      if (reduce) { exSay.textContent = q; exS.className = "ex-stage struck fixed"; return }
+      var n = 0; exSay.textContent = "";
+      var t = setInterval(function () {
+        n++; exSay.textContent = q.slice(0, n);
+        if (n >= q.length) { clearInterval(t);
+          setTimeout(function () { exS.classList.add("struck") }, 500);
+          setTimeout(function () { exS.classList.add("fixed") }, 1100);
+          setTimeout(function () { exS.classList.add("out"); setTimeout(function () { ei = (ei + 1) % EX.length; exRun() }, 450) }, 4200);
+        }
+      }, 45);
+    };
+    seen(exS, exRun, "0px");
+  }
+
   /* search: types one real client question after another */
   var Q = [
     ["should I renew with my bank or switch lenders", "Mortgage", "Did you know you can switch lenders when your mortgage renews, and you usually don’t pay a penalty?"],
@@ -44,24 +73,30 @@
     ["is it worth downsizing when smaller homes cost so much", "Real estate", "A client asked me if downsizing is still worth it when smaller homes cost so much, and here is what I told her."],
     ["should I take CPP at 60, 65 or 70", "Financial advisor", "Taking CPP at 60 or at 70 can change your income for life, so here is how to tell which one fits you."]
   ];
-  /* question to video: type the question, show the script on the phone, record, then ready */
-  var gT = $("#gType"), qL = $("#qLine"), qb = $("#q2v"), rt = $("#recT");
+  /* question to video: each step changes the phone screen */
+  var POST = ["My renewal letter just came. Should I renew with my bank or switch lenders?", "Leaving my job next month. Does my work life insurance end when I leave?", "Is it worth downsizing when smaller homes cost so much?", "Should I take CPP at 60, 65 or 70? So confused."];
+  var gT = $("#gType"), qb = $("#q2v"), rt = $("#recT"), qP = $("#qPost"), qH = $("#qHook"), qL = $("#qLine"), qV = $("#qVid");
   if (gT && qb) {
-    var qi = 0, timers = [], later = function (f, ms) { timers.push(setTimeout(f, ms)) };
-    var stage = function (s) { qb.dataset.s = s; qb.querySelectorAll(".q2v-steps li").forEach(function (li) { li.classList.toggle("on", +li.dataset.s <= s); li.classList.toggle("now", +li.dataset.s === s) }) };
+    var qi = 0, recI;
+    var stage = function (s) {
+      qb.dataset.s = s;
+      qb.querySelectorAll(".q2v-steps li").forEach(function (li) { li.classList.toggle("on", +li.dataset.s <= s); li.classList.toggle("now", +li.dataset.s === s) });
+      if (qV) { if (s === 4) { qV.currentTime = 0; var p = qV.play(); if (p && p.catch) p.catch(function () {}) } else qV.pause() }
+    };
     var run = function () {
-      var q = Q[qi]; stage(1); gT.textContent = ""; qL.innerHTML = ""; if (rt) rt.textContent = "0:00";
-      if (reduce) { gT.textContent = q[0]; qL.innerHTML = "<p>" + esc(q[2]) + "</p>"; stage(4); return }
+      var q = Q[qi]; clearInterval(recI); gT.textContent = ""; qP.textContent = POST[qi]; qH.textContent = q[2]; qL.innerHTML = "<p>" + esc(q[2]) + "</p>"; if (rt) rt.textContent = "0:00";
+      stage(1);
+      if (reduce) { gT.textContent = q[0]; stage(4); return }
       var n = 0, t = setInterval(function () {
         n++; gT.textContent = q[0].slice(0, n);
         if (n >= q[0].length) {
           clearInterval(t);
-          later(function () { stage(2); qL.innerHTML = "<p>" + esc(q[2]) + "</p>" }, 700);
-          later(function () { stage(3); var s = 0; var c = setInterval(function () { s++; if (rt) rt.textContent = "0:0" + s; if (s >= 4) clearInterval(c) }, 700) }, 2600);
-          later(function () { stage(4) }, 5800);
-          later(function () { qi = (qi + 1) % Q.length; run() }, 8800);
+          setTimeout(function () { stage(2) }, 900);
+          setTimeout(function () { stage(3); var s = 0; recI = setInterval(function () { s++; if (rt) rt.textContent = "0:0" + Math.min(s, 9) }, 600) }, 3400);
+          setTimeout(function () { clearInterval(recI); stage(4) }, 6600);
+          setTimeout(function () { qi = (qi + 1) % Q.length; run() }, 10600);
         }
-      }, 42);
+      }, 40);
     };
     seen(qb, run, "0px");
   }
