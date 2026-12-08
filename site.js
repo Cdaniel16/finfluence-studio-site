@@ -58,7 +58,7 @@
     { who: "Real estate agent", qs: [["Google", "is downsizing still worth it"], ["Reddit", "Parents want to downsize but smaller homes cost the same?"], ["Forums", "Hidden costs of downsizing in Ontario"]], h: "A client asked me if downsizing is still worth it.", l: ["Smaller homes can cost more than you expect.", "Add up legal fees, land transfer tax and moving costs first."], c: "Grab my free downsizing cost sheet from the link in my bio.", cap: 'still <span>worth it?</span>' },
     { who: "Financial advisor", qs: [["Google", "should I take cpp at 60 or 70"], ["Reddit", "Taking CPP early vs late. What did you do?"], ["Forums", "How much less is CPP at 60?"]], h: "Taking CPP at 60 or 70 can change your income for life.", l: ["Taking it at 60 lowers your payment by up to 36%.", "Waiting until 70 raises it by up to 42%."], c: "Grab my free CPP timing guide from the link in my bio.", cap: 'your income <span>for life</span>' }
   ];
-  var AIS = ["Finding the question clients ask most", "Matching it to your client card", "Writing hooks and picking the best", "Writing your script", "Checking for rate promises"];
+  var AIS = ["Finding the question clients ask most", "Matching it to your client card", "Writing hooks and picking the best", "Writing your script", "Fitting it to your filming style"];
   var LAB = ["Your clients ask online", "The Studio's AI gets to work", "Your script is ready", "You read and record", "Your video is ready to post"];
   var pb = $("#pb");
   if (pb) {
@@ -107,7 +107,6 @@
     ["A teleprompter on your phone", "Instead of learning your lines"],
     ["Editing that cuts your pauses and retakes", "Instead of hiring a video editor"],
     ["Captions, a headline and your licence line", "Instead of an hour in an editing app"],
-    ["A check for rate promises and guarantees", "Instead of rereading every line yourself"],
     ["Sized for every social app", "Instead of resizing it five times"],
     ["A link page that turns viewers into leads", "Instead of building a website"]
   ];
@@ -146,7 +145,7 @@
   var F = [
     ["Do I have to be good on camera?", "No. Your script scrolls while you talk, and the Studio cuts your pauses and retakes."],
     ["Isn\u2019t this just ChatGPT?", "The Studio gives you client questions, a script made for short video, a teleprompter and a finished, edited video."],
-    ["Will my videos follow the rules?", "Every script is checked automatically for rate promises and guarantees, and your licence line goes on every video. You\u2019re still responsible for what you post."],
+    ["Will my videos follow the rules?", "Your licence line goes on the end of every video, and you can change any word before you film. You\u2019re still responsible for what you post."],
     ["Does AI make the video for me?", "The Studio writes the script and does the editing, but it\u2019s you on camera. You can change any word."],
     ["What do I need?", "You just need your phone."],
     ["Can I get a refund?", "Yes. Unused packs are refunded within 30 days, and if a video fails, you get the credit back."],
