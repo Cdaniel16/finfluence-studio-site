@@ -23,13 +23,30 @@
   var pv = $("#pv"), pp = $("#pvPlay"), pl = $("#plist");
   if (pv && pl) {
     pl.innerHTML = V.map(function (v, i) { return '<li><button type="button" class="pli' + (i === 0 ? " on" : "") + '" data-i="' + i + '" aria-pressed="' + (i === 0) + '"><img src="/videos/' + v[0] + '.jpg" alt="" width="720" height="900" loading="lazy"><span><b>' + esc(v[1]) + "</b><small>" + v[2] + "</small></span></button></li>" }).join("");
+    var bars = $("#pvBars"), now = $("#pvNow"), nxt = $("#pvNext"), cur = 0;
+    if (bars) bars.innerHTML = V.map(function () { return "<i><b></b></i>" }).join("");
+    var mark = function (i) {
+      cur = i;
+      if (bars) bars.querySelectorAll("i").forEach(function (x, j) { x.className = j < i ? "done" : j === i ? "on" : ""; x.firstChild.style.width = j < i ? "100%" : "0" });
+      if (now) now.innerHTML = "<span>" + (i + 1) + " of " + V.length + "</span>" + esc(V[i][1]);
+      if (nxt) nxt.classList.remove("show");
+    };
+    mark(0);
+    pv.addEventListener("timeupdate", function () {
+      if (!pv.duration) return;
+      var b = bars && bars.querySelectorAll("i")[cur]; if (b) b.firstChild.style.width = (pv.currentTime / pv.duration * 100) + "%";
+      if (nxt && cur < V.length - 1) {
+        var left = pv.duration - pv.currentTime;
+        if (left < 6) { nxt.innerHTML = "Up next in " + Math.ceil(left) + "s<b>" + esc(V[cur + 1][1]) + "</b>"; nxt.classList.add("show") } else nxt.classList.remove("show");
+      }
+    });
     var start = function () { pv.parentNode.classList.add("playing"); pv.controls = true; var p = pv.play(); if (p && p.catch) p.catch(function () {}) };
     pp.addEventListener("click", start);
     pv.addEventListener("play", function () { pv.parentNode.classList.add("playing"); pv.controls = true });
     pl.addEventListener("click", function (e) {
       var b = e.target.closest(".pli"); if (!b) return; var v = V[+b.dataset.i];
       pl.querySelectorAll(".pli").forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on) });
-      pv.src = v[3]; pv.poster = "/videos/" + v[0] + ".jpg"; pv.setAttribute("aria-label", v[1]); start();
+      pv.src = v[3]; pv.poster = "/videos/" + v[0] + ".jpg"; pv.setAttribute("aria-label", v[1]); mark(+b.dataset.i); start();
     });
     var mv = $("#moreV"), h3 = $("#how3");
     if (mv) mv.addEventListener("click", function () {
