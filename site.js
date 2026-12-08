@@ -44,11 +44,10 @@
 
   /* to-do list handed to the Studio */
   var T = [["Figure out what to post", 0], ["Write the script", 0], ["Rewrite the script", 0], ["Set up a teleprompter", 0], ["Read and record", 1], ["Edit and add captions", 0], ["Size it for every app", 0]];
-  var tl = $("#tlist"), td = $("#todo"), tg = $("#tgo");
-  if (tl && td && tg) {
+  var tl = $("#tlist"), td = $("#todo");
+  if (tl && td) {
     tl.innerHTML = T.map(function (t) { return '<div class="ti ' + (t[1] ? "me" : "s") + '"><i aria-hidden="true"></i><span>' + esc(t[0]) + "</span><em>" + (t[1] ? "You" : "Studio") + "</em></div>" }).join("");
-    tg.addEventListener("click", function () { var on = !td.classList.contains("done"); td.classList.toggle("done", on); tg.textContent = on ? "Show it again" : "Hand it to the Studio" });
-    if (reduce) tg.click(); else seen(td, function () { setTimeout(function () { if (!td.classList.contains("done")) tg.click() }, 900) }, "0px 0px -30% 0px");
+    if (reduce) td.classList.add("done"); else seen(td, function () { setTimeout(function () { td.classList.add("done") }, 900) }, "0px 0px -30% 0px");
   }
 
   /* inside one phone: where clients ask, the AI, the script, recording, the finished video */
