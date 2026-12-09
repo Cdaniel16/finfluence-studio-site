@@ -164,7 +164,7 @@
     ["Will my videos follow the rules?", "Your licence line goes on the end of every video, and you can change any word before you film. You\u2019re still responsible for what you post."],
     ["Does AI make the video for me?", "The Studio writes the script and does the editing, but it\u2019s you on camera. You can change any word."],
     ["What do I need?", "You just need your phone."],
-    ["Can I get a refund?", "Yes. Unused packs are refunded within 30 days, and if a video fails, you get the credit back."],
+    ["Can I get a refund?", "No. Video packs aren’t refundable. If a video doesn’t come out the way you want, you can change it for free as many times as you like. If something goes wrong on our end, email support@remic.ca and we’ll make it right."],
     ["Is there an app?", "Not yet. The Studio works in any browser today, and the iPhone and Android apps are coming soon."],
     ["Is there a monthly fee?", "No. You buy a pack of videos only when you need more."]
   ];
